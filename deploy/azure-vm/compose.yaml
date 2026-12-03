@@ -1,0 +1,30 @@
+name: changescout
+services:
+  backend:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file:
+      - backend.env
+    environment:
+      PORT: "8080"
+      AUTH_REQUIRED: "true"
+      JAVA_OPTS: "-XX:+UseSerialGC -Xms64m -Xmx320m -XX:+ExitOnOutOfMemoryError"
+    ports:
+      - "127.0.0.1:8080:8080"
+    mem_limit: 512m
+    # RAM + swap: permite hasta 256 MiB de swap si existe en el host.
+    memswap_limit: 768m
+    pids_limit: 128
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

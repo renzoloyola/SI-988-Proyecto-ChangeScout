@@ -1,0 +1,40 @@
+name: Tareas programadas
+on:
+  schedule:
+    - cron: '0 11 * * 1' # Lunes a las 06:00 en Perú.
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Android SDK
+        run: sdkmanager 'platforms;android-36.1' 'build-tools;36.0.0'
+      - name: Pruebas de la app
+        run: |
+          ./gradlew :app:testDebugUnitTest --console=plain
+          python3 scripts/resumir-pruebas.py Android app/build/test-results/testDebugUnitTest | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Pruebas del backend
+        run: |
+          ./gradlew :backend:test --console=plain
+          python3 scripts/resumir-pruebas.py Backend backend/build/test-results/test | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: informes-pruebas-programadas
+          path: |
+            app/build/reports/tests/
+            app/build/test-results/testDebugUnitTest/TEST-*.xml
+            backend/build/reports/tests/
+            backend/build/test-results/test/TEST-*.xml

@@ -1,0 +1,10 @@
+# Copiar como local.properties y completar en cada equipo. No versionar el archivo real.
+sdk.dir=C\:/Users/Usuario/AppData/Local/Android/Sdk
+SUPABASE_URL=https://YOUR_PROJECT.supabase.co/
+SUPABASE_PUBLISHABLE_KEY=
+MARKETPLACE_BACKEND_URL=https://YOUR_APP.azurecontainerapps.io/
+# Para release, usar el mismo certificado con el que se distribuyo la app anteriormente.
+# RELEASE_STORE_FILE=C:/ruta/segura/changescout.jks
+# RELEASE_STORE_PASSWORD=
+# RELEASE_KEY_ALIAS=
+# RELEASE_KEY_PASSWORD=

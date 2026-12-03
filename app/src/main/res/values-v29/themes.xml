@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ChangeScout" parent="Base.Theme.ChangeScout">
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

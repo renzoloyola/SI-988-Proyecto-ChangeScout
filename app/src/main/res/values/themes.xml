@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Base.Theme.ChangeScout" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/changescout_background</item>
+        <item name="android:colorBackground">@color/changescout_background</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:navigationBarColor">@color/changescout_background</item>
+        <item name="android:statusBarColor">@color/changescout_background</item>
+    </style>
+    <style name="Theme.ChangeScout" parent="Base.Theme.ChangeScout" />
+</resources>
